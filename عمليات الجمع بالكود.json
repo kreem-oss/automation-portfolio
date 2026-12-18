@@ -1,0 +1,55 @@
+{
+  "name": "عمليات الجمع بالكود",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7fce9b79-525b-4bb8-9490-712b169d747a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const orders = [\n{ name: 'قلم', price: 25, paid: true },\n{ name: 'كشكول', price: 40, paid: false },\n{ name: 'شنطة', price: 120, paid: true },\n{ name: 'كاب',  paid: true }\n];\n\n\nconst paidOrders = orders.filter (order => order.paid);\n\nlet total =0;\nfor (const order of paidOrders) {total += order.price|| 0;}\n\n\nreturn [{ json: { total: total } }];\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b1368244-c551-4e7a-98a0-d325ce82d5bc",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e6389022-5ef7-48bd-b64c-649a54aa1bc6",
+  "meta": {
+    "instanceId": "170ea55719960dfeb824cd5ebf3615300155c0a6187217640d69cde6e104bf95"
+  },
+  "nodeGroups": [],
+  "id": "t7IqyCHWJfE8iAoN",
+  "tags": []
+}
